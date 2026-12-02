@@ -1,0 +1,20 @@
+{
+  "name": "Catatan Harian — Crealiva",
+  "short_name": "Catatan",
+  "description": "Catat makan, olahraga, rutinitas, dan berat badan. Tersimpan di Google Sheet.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Catat makan", "short_name": "Makan", "url": "./#form", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Rutinitas hari ini", "short_name": "Rutinitas", "url": "./#sec-rutinitas", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
