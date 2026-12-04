@@ -9,6 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0B1120">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Catatan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="color-scheme" content="dark">
 <style>
 /* ===== Dibaca dari style web utama Crealiva: Dark-Blue Premium Theme ===== */
@@ -246,7 +252,8 @@ li .t>div{min-width:0;overflow-wrap:anywhere}
 @media (min-width:1024px) and (min-height:880px){.col-left{position:sticky;top:92px}}
 
 /* Rutinitas & Target Berat */
-.jump{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.jump{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.jump .pill{padding:8px 14px}
 a.pill{text-decoration:none}
 [id^=sec-]{scroll-margin-top:92px}
 .rt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -435,6 +442,49 @@ li.offh:hover{transform:none;background:none;border:0;box-shadow:none}
 .rx:hover{background:rgba(255,255,255,.12);color:#fff}
 body:has(#remind:not([hidden])) main{padding-bottom:96px}
 @keyframes remindIn{from{opacity:0;transform:translate(-50%,70px)}to{opacity:1;transform:translateX(-50%)}}
+.navr{display:flex;gap:8px;align-items:center}
+.pill[hidden]{display:none}
+@media (display-mode:standalone){#installBtn{display:none}}
+
+/* Foto progres */
+select{width:100%;padding:12px 14px;border:1px solid rgba(26,111,255,.25);border-radius:var(--radius-md);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:.88rem}
+select option{background:#101a2e;color:#fff}
+.fpsel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.cmp{--p:50%;position:relative;aspect-ratio:4/5;max-height:440px;width:100%;border-radius:var(--radius-md);overflow:hidden;background:#0d1a2e;border:1px solid rgba(26,111,255,.25);user-select:none;-webkit-user-select:none}
+.cmp[hidden]{display:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cmpTop{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmpLine{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.6);pointer-events:none}
+.cmpLine::after{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--grad-blue);color:#fff;display:grid;place-items:center;font-size:1.05rem;box-shadow:var(--shadow-blue)}
+.cmpTag{position:absolute;top:12px;padding:4px 12px;border-radius:99px;background:rgba(11,17,32,.78);color:#fff;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;backdrop-filter:blur(6px);pointer-events:none}
+.cmpTag.a{left:12px}.cmpTag.b{right:12px}
+.cmp input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+#cmpInfo{margin-top:12px}
+.fpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:14px}
+.fpgrid:empty{display:none}
+.fpt{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#0d1a2e}
+.fpt img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block;transition:transform .5s var(--ease)}
+.fpt:hover img{transform:scale(1.08)}
+.fpt span{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 5px;font-size:.66rem;font-weight:600;color:#fff;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.78));pointer-events:none}
+.fpt button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(11,17,32,.78);color:#fff;font-size:.8rem;transition:background .2s}
+.fpt button:hover{background:var(--over)}
+@media (min-width:1024px){
+  .rp-cols.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+  .rp-cols.two .rp-col:first-child .card{grid-column:auto}
+}
+/* Lencana */
+.bg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}
+.bdg{position:relative;text-align:center;padding:18px 12px 14px;border-radius:var(--radius-md);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);filter:grayscale(.9);opacity:.62;transition:transform .35s var(--ease-spring),box-shadow .35s,filter .35s,opacity .35s}
+.bdg.on{filter:none;opacity:1;background:rgba(251,191,120,.08);border-color:rgba(251,191,120,.45);box-shadow:0 0 24px rgba(251,191,120,.18)}
+.bdg:hover{transform:translateY(-5px)}
+.bi{width:58px;height:58px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:1.7rem;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.1)}
+.bdg.on .bi{background:linear-gradient(135deg,#fbbf78,#c07840);border-color:transparent;box-shadow:0 0 20px rgba(251,191,120,.6)}
+.bdg b{display:block;font-size:.85rem;line-height:1.3}
+.bdg span{display:block;font-size:.7rem;color:var(--ink-2);line-height:1.45;margin:4px 0 10px;min-height:2.9em}
+.bp{height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bp i{display:block;height:100%;background:var(--grad-blue);border-radius:99px}
+.bdg.on .bp i{background:linear-gradient(135deg,#fbbf78,#c07840)}
+.bdg small{display:block;margin-top:6px;font-size:.66rem;color:var(--ink-3);font-weight:600}
 </style>
 </head>
 <body>
@@ -443,7 +493,7 @@ body:has(#remind:not([hidden])) main{padding-bottom:96px}
 <div class="cursor-glow-wrap" id="cursorGlowWrap"><div class="cursor-glow"></div></div>
 <nav class="nav"><div class="wrap">
   <div class="brand"><img src="../personcv.png" alt="" onerror="this.remove()"><div>Crealiva <small>Catatan</small></div></div>
-  <button class="pill" id="setBtn">Atur</button>
+  <div class="navr"><button class="pill" id="installBtn" hidden>Pasang</button><button class="pill" id="setBtn">Atur</button></div>
 </div></nav>
 
 <main class="wrap">
@@ -459,7 +509,7 @@ body:has(#remind:not([hidden])) main{padding-bottom:96px}
       <button class="pill" id="next" aria-label="Hari berikutnya">❯</button>
       <input type="date" id="date" aria-label="Pilih tanggal">
     </div>
-    <nav class="jump" aria-label="Lompat ke bagian"><a class="pill" href="#sec-catatan">Catatan</a><a class="pill" href="#sec-rutinitas">Rutinitas</a><a class="pill" href="#sec-berat">Berat</a><a class="pill" href="#sec-laporan">Laporan</a></nav>
+    <nav class="jump" aria-label="Lompat ke bagian"><a class="pill" href="#sec-catatan">Catatan</a><a class="pill" href="#sec-rutinitas">Rutinitas</a><a class="pill" href="#sec-berat">Berat</a><a class="pill" href="#sec-laporan">Laporan</a><a class="pill" href="#sec-foto">Foto</a><a class="pill" href="#sec-lencana">Lencana</a></nav>
     </div>
     <aside class="hero-side hr" aria-label="Ringkasan"><a class="gchip" href="#form"><span>Sisa kalori</span><b id="hcKal" class="bl">–</b></a><a class="gchip" href="#sec-berat"><span>Berat</span><b id="hcBerat">–</b></a></aside>
   </section>
@@ -603,6 +653,47 @@ body:has(#remind:not([hidden])) main{padding-bottom:96px}
       </div>
     </div>
   </section>
+  <section class="report" id="sec-foto">
+    <h2>Foto Progres</h2>
+    <div class="rp-cols two">
+      <div class="rp-col">
+        <div class="card">
+          <div class="fpsel">
+            <select id="cmpSelA" aria-label="Foto sebelum"></select>
+            <select id="cmpSelB" aria-label="Foto sesudah"></select>
+          </div>
+          <div class="cmp" id="cmp" hidden>
+            <img id="cmpImgB" alt="Sesudah">
+            <div class="cmpTop"><img id="cmpImgA" alt="Sebelum"></div>
+            <div class="cmpLine"></div>
+            <span class="cmpTag a">Sebelum</span><span class="cmpTag b">Sesudah</span>
+            <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="Geser untuk membandingkan">
+          </div>
+          <div class="empty" id="cmpEmpty">Simpan minimal 2 foto progres untuk membandingkan sebelum dan sesudah.</div>
+          <div class="cap" id="cmpInfo"></div>
+        </div>
+      </div>
+      <div class="rp-col">
+        <div class="card">
+          <form class="inline-form" id="fpForm" autocomplete="off">
+            <input type="text" id="fpCap" placeholder="Keterangan (opsional), mis. minggu ke-4" maxlength="60">
+            <button type="submit" class="pill">+ Foto</button>
+          </form>
+          <input type="file" id="fpIn" accept="image/*" hidden>
+          <p class="hint">Foto memakai tanggal yang sedang kamu buka. Fotonya dikecilkan otomatis dan disimpan di Google Drive-mu.</p>
+          <div class="fpgrid" id="fpList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="report" id="sec-lencana">
+    <h2>Lencana</h2>
+    <div class="card">
+      <div class="cap" id="bgCount"></div>
+      <div class="bg-grid" id="bgGrid"></div>
+    </div>
+  </section>
   <footer>
     <span id="status"></span>
     <button class="pill" id="syncBtn">Sinkron</button>
@@ -619,6 +710,7 @@ body:has(#remind:not([hidden])) main{padding-bottom:96px}
     <input type="number" id="cTarget" min="0" inputmode="numeric">
     <label for="cRemind">Banner pengingat rutinitas mulai jam (0–23). Kosongkan untuk mematikan</label>
     <input type="number" id="cRemind" min="0" max="23" inputmode="numeric" placeholder="18">
+    <p class="hint" id="iosHint" hidden>Di iPhone: buka lewat Safari, ketuk tombol Bagikan, lalu pilih "Tambah ke Layar Utama" untuk memasang aplikasi ini.</p>
     <p class="hint">Mengganti URL atau kode rahasia berarti pindah ke Sheet lain: catatan Sheet lama dibersihkan dari perangkat ini (datanya di Sheet tetap aman).</p>
     <div class="btns">
       <button type="button" class="pill" id="cCancel">Batal</button>
@@ -703,7 +795,7 @@ addEventListener('error',ev=>{const s=document.getElementById('status');if(s){s.
 const LS='crealiva-catatan-v2', $=id=>document.getElementById(id);
 let S={entries:[],queue:[],data:[],cfg:{url:'',key:'',target:2000}};
 try{const o=JSON.parse(localStorage.getItem(LS)||localStorage.getItem('crealiva-catatan-v1')||'{}');
-  if(o.cfg)S.cfg=o.cfg; if(o.entries)S.entries=o.entries; if(o.data)S.data=o.data; if(o.srv2!==undefined)S.srv2=o.srv2; if(o.srv3!==undefined)S.srv3=o.srv3; if(o.remindOff)S.remindOff=o.remindOff;
+  if(o.cfg)S.cfg=o.cfg; if(o.entries)S.entries=o.entries; if(o.data)S.data=o.data; if(o.srv2!==undefined)S.srv2=o.srv2; if(o.srv3!==undefined)S.srv3=o.srv3; if(o.remindOff)S.remindOff=o.remindOff; if(o.srv4!==undefined)S.srv4=o.srv4; if(o.badgeSeen)S.badgeSeen=o.badgeSeen;
   if(o.queue)S.queue=o.queue.map(q=>q.op==='add'&&q.entry?{op:'add',id:q.entry.id}:q);}catch(e){}
 let storeFail=false;
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));storeFail=false}catch(e){storeFail=true}};
@@ -789,8 +881,8 @@ function setStatus(t,c){$('status').textContent=t;$('status').className=c}
 function updStatus(){
   if(storeFail)return setStatus('Penyimpanan browser penuh, segera sinkron','err');
   if(!S.cfg.url)return setStatus('Belum terhubung ke Sheet (data di perangkat ini)','');
-  if(S.queue.length)return setStatus(`Menunggu sinkron (${S.queue.length})`+((S.srv2===false||S.srv3===false)?' · perbarui Code.gs untuk fitur baru':''),'wait');
-  setStatus(`Tersinkron dengan Sheet · ${S.entries.length} catatan diterima`+((S.srv2===false||S.srv3===false)?' · perbarui Code.gs untuk fitur baru':''),'ok');
+  if(S.queue.length)return setStatus(`Menunggu sinkron (${S.queue.length})`+((S.srv2===false||S.srv3===false||S.srv4===false)?' · perbarui Code.gs untuk fitur baru':''),'wait');
+  setStatus(`Tersinkron dengan Sheet · ${S.entries.length} catatan diterima`+((S.srv2===false||S.srv3===false||S.srv4===false)?' · perbarui Code.gs untuk fitur baru':''),'ok');
 }
 
 function add(e){S.entries.push(e);S.queue.push({op:'add',id:e.id});save();render();sync()}
@@ -821,12 +913,12 @@ async function sync(){
     let qi=0;
     while(qi<S.queue.length){
       const q=S.queue[qi];let body;
-      if(((q.op==='put'||q.op==='remove')&&S.srv2!==true)||(q.op==='upd'&&S.srv3!==true)){qi++;continue}
+      if(((q.op==='put'||q.op==='remove')&&S.srv2!==true)||(q.op==='upd'&&S.srv3!==true)||(q.op==='fotoadd'&&S.srv4!==true)){qi++;continue}
       if(q.op==='add'){
         const e=S.entries.find(x=>x.id===q.id);
         if(!e){S.queue.splice(qi,1);save();continue}
         const{photoData,...clean}=e;body={op:'add',entry:clean,photo:photoData||''};
-      }else body=q;
+      }else if(q.op==='fotoadd'){const r=S.data.find(x=>x.id===q.id);if(!r){S.queue.splice(qi,1);save();continue}body={op:'fotoadd',id:r.id,date:r.tanggal,caption:r.nama,photo:r.photoData||''}}else body=q;
       const r=await post(body);if(v!==cfgVer)throw STALE;if(!r.ok)throw new Error(r.error||'Gagal');
       S.queue.splice(qi,1);save();
     }
@@ -835,14 +927,14 @@ async function sync(){
     const pend=S.entries.filter(e=>S.queue.some(q=>q.op==='add'&&q.id===e.id));
     const gone=new Set(S.queue.filter(q=>q.op==='del').map(q=>q.id));
     S.entries=res.rows.filter(r=>r.id&&!gone.has(r.id)).map(r=>({...r,date:normDate(r.date)})).concat(pend);
-    S.srv2=(res.v===2);S.srv3=(res.cap>=3);
+    S.srv2=(res.v===2);S.srv3=(res.cap>=3);S.srv4=(res.cap>=4);
     S.queue.forEach(q=>{if(q.op==='upd'){const i=S.entries.findIndex(x=>x.id===q.entry.id);if(i>=0)S.entries[i]={...S.entries[i],...q.entry}}});
     if(Array.isArray(res.data)){const m=new Map(res.data.filter(r=>r.id).map(r=>[r.id,r]));
-      S.queue.forEach(q=>{if(q.op==='put')m.set(q.row.id,q.row);else if(q.op==='remove')m.delete(q.id)});
+      S.queue.forEach(q=>{if(q.op==='put')m.set(q.row.id,q.row);else if(q.op==='remove')m.delete(q.id);else if(q.op==='fotoadd'){const l=S.data.find(x=>x.id===q.id);if(l)m.set(l.id,l)}});
       S.data=[...m.values()]}
     save();render();updStatus();
-    if((S.srv2===true&&S.queue.some(q=>q.op==='put'||q.op==='remove'))||(S.srv3===true&&S.queue.some(q=>q.op==='upd'))){busy=false;return sync()}
-  }catch(err){if(err===STALE){busy=false;return sync()}console.error(err);setStatus(/kode/i.test(err.message)?'Kode rahasia salah':'Gagal sinkron: '+err.message,'err')}
+    if((S.srv2===true&&S.queue.some(q=>q.op==='put'||q.op==='remove'))||(S.srv3===true&&S.queue.some(q=>q.op==='upd'))||(S.srv4===true&&S.queue.some(q=>q.op==='fotoadd'))){busy=false;return sync()}
+  }catch(err){if(err===STALE){busy=false;return sync()}console.error(err);if(navigator.onLine===false)setStatus('Offline · catatan tersimpan di perangkat dan dikirim saat tersambung','wait');else setStatus(/kode/i.test(err.message)?'Kode rahasia salah':'Gagal sinkron: '+err.message,'err')}
   busy=false;
 }
 
@@ -885,13 +977,14 @@ $('setBtn').onclick=()=>{$('cUrl').value=S.cfg.url;$('cKey').value=S.cfg.key;$('
 $('cCancel').onclick=()=>$('dlg').close();
 function applyCfg(nc){
   const oc=S.cfg, changed=(nc.url!==oc.url||nc.key!==oc.key), wipe=!!(changed&&oc.url);
-  const go=()=>{cfgVer++;if(wipe){S.entries=[];S.queue=[];S.data=[];S.srv2=undefined;S.srv3=undefined}S.cfg=nc;save();render();updStatus();sync()};
+  const go=()=>{cfgVer++;if(wipe){S.entries=[];S.queue=[];S.data=[];S.srv2=undefined;S.srv3=undefined;S.srv4=undefined;S.badgeSeen=undefined}S.cfg=nc;save();render();updStatus();sync()};
   if(wipe&&S.queue.length)askConfirm(`Ada ${S.queue.length} catatan yang belum terkirim ke Sheet lama dan akan hilang kalau pindah. Lanjutkan?`,'Ya, lanjutkan',go);
   else go();
 }
 $('cfgForm').onsubmit=()=>applyCfg({url:$('cUrl').value.trim(),key:$('cKey').value,target:Number($('cTarget').value)||0,remindHour:$('cRemind').value===''?null:Math.min(23,Math.max(0,Math.round(Number($('cRemind').value)||0)))});
 $('syncBtn').onclick=sync;
 addEventListener('online',sync);
+setInterval(()=>{if(S.queue.length&&S.cfg.url&&navigator.onLine!==false)sync()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 
 /* ===== Rutinitas harian & Target berat (disimpan di tab "Data" pada Sheet) ===== */
@@ -918,8 +1011,8 @@ function confetti(){
       x.globalAlpha=Math.max(0,1-t/180);x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
     if(t<180)requestAnimationFrame(f);else c.remove()})();
 }
-function celebrate(title,reward){
-  $('winTitle').textContent=title;$('winText').textContent=reward?('Hadiahmu: '+reward):'Kerja bagus, pertahankan!';
+function celebrate(title,reward,raw){
+  $('winTitle').textContent=title;$('winText').textContent=raw||(reward?('Hadiahmu: '+reward):'Kerja bagus, pertahankan!');
   $('win').hidden=false;confetti();
 }
 $('winOk').onclick=()=>{$('win').hidden=true};
@@ -1266,7 +1359,117 @@ $('remindX').onclick=()=>{S.remindOff=fmt(new Date());save();$('remind').hidden=
 $('remindGo').onclick=()=>{cur=fmt(new Date());render()};
 setInterval(renderRemind,60000);
 
-function renderExtra(){renderRutin();renderBerat();renderChips();renderKatChips();renderKatSum();renderReport();renderRemind()}
+/* ===== Pasang sebagai aplikasi (PWA) ===== */
+function isStandalone(){return (matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+let deferredInstall=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(!isStandalone())$('installBtn').hidden=false});
+$('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(_){}deferredInstall=null;$('installBtn').hidden=true};
+addEventListener('appinstalled',()=>{$('installBtn').hidden=true});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!isStandalone())$('iosHint').hidden=false;
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+
+/* ===== Foto progres (disimpan di Google Drive, daftar di tab "Data") ===== */
+const fpRows=()=>S.data.filter(r=>r.jenis==='foto').sort((a,b)=>a.tanggal<b.tanggal?-1:a.tanggal>b.tanggal?1:a.id<b.id?-1:1);
+const fpSrc=r=>r?(r.photoData||(r.nilai?`https://drive.google.com/thumbnail?id=${r.nilai}&sz=w1000`:'')):'';
+const fpLabel=r=>shortDate(r.tanggal)+(r.nama?' · '+r.nama:'');
+let cmpA='',cmpB='',cmpManual=false;
+function openPhoto(src,cap){$('lbImg').src=src;$('lbCap').textContent=cap;$('lb').showModal()}
+function fpAdd(dataUrl,caption){
+  const id='fp-'+uid().replace(/-/g,'').slice(0,8);
+  S.data.push({id,jenis:'foto',tanggal:cur,nama:caption,nilai:'',photoData:dataUrl});
+  S.queue.push({op:'fotoadd',id});save();render();sync();
+}
+$('fpForm').onsubmit=ev=>{ev.preventDefault();$('fpIn').click()};
+$('fpIn').onchange=async()=>{
+  const f=$('fpIn').files[0];if(!f)return;
+  try{const d=await shrink(f);fpAdd(d,$('fpCap').value.trim());$('fpCap').value=''}
+  catch(e){alert('Foto tidak bisa dibaca. Coba foto lain.')}
+  $('fpIn').value='';
+};
+const weightAt=date=>{const ps=weights().filter(p=>p.date<=date);return ps.length?ps[ps.length-1]:null};
+function renderFoto(){
+  const rows=fpRows(),list=$('fpList');list.textContent='';
+  rows.forEach(r=>{
+    const d=document.createElement('div');d.className='fpt';
+    const im=document.createElement('img');im.src=fpSrc(r);im.alt=fpLabel(r);im.loading='lazy';im.onclick=()=>openPhoto(fpSrc(r),fpLabel(r));
+    const sp=document.createElement('span');sp.textContent=shortDate(r.tanggal);
+    const x=document.createElement('button');x.type='button';x.textContent='✕';x.setAttribute('aria-label','Hapus foto '+shortDate(r.tanggal));
+    x.onclick=()=>askConfirm(`Hapus foto progres ${shortDate(r.tanggal)}?`,'Ya, hapus',()=>{removeRow(r.id);render();sync()});
+    d.append(im,sp,x);list.append(d);
+  });
+  if(!cmpManual||!rows.find(r=>r.id===cmpA))cmpA=rows.length?rows[0].id:'';
+  if(!cmpManual||!rows.find(r=>r.id===cmpB))cmpB=rows.length?rows[rows.length-1].id:'';
+  [['cmpSelA',cmpA],['cmpSelB',cmpB]].forEach(([id,val])=>{
+    const sel=$(id);sel.textContent='';
+    rows.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=(id==='cmpSelA'?'Sebelum: ':'Sesudah: ')+fpLabel(r);sel.append(o)});
+    sel.value=val;sel.disabled=rows.length<2;
+  });
+  const ok=rows.length>=2;$('cmp').hidden=!ok;$('cmpEmpty').hidden=ok;
+  if(ok){
+    const a=rows.find(r=>r.id===cmpA),b=rows.find(r=>r.id===cmpB);
+    if($('cmpImgA').getAttribute('src')!==fpSrc(a))$('cmpImgA').src=fpSrc(a);
+    if($('cmpImgB').getAttribute('src')!==fpSrc(b))$('cmpImgB').src=fpSrc(b);
+    const wa=weightAt(a.tanggal),wb=weightAt(b.tanggal);
+    let info=`${fpLabel(a)} → ${fpLabel(b)}`;
+    if(wa&&wb&&a.id!==b.id){const dlt=wb.kg-wa.kg;info+=` · ${nf(wa.kg)} kg → ${nf(wb.kg)} kg (${dlt<0?'turun':dlt>0?'naik':'tetap'} ${nf(Math.abs(dlt))} kg)`}
+    $('cmpInfo').textContent=info;
+  }else $('cmpInfo').textContent='';
+}
+$('cmpSelA').onchange=()=>{cmpA=$('cmpSelA').value;cmpManual=true;renderFoto()};
+$('cmpSelB').onchange=()=>{cmpB=$('cmpSelB').value;cmpManual=true;renderFoto()};
+$('cmpRange').oninput=()=>{$('cmp').style.setProperty('--p',$('cmpRange').value+'%')};
+
+/* ===== Lencana pencapaian ===== */
+const fmtv=x=>Number.isInteger(x)?String(x):nf(x);
+function badgeData(){
+  const E=S.entries,eatDays=new Set(E.filter(e=>e.type==='makan').map(e=>e.date)),mvDays=new Set(E.filter(e=>e.type==='olahraga').map(e=>e.date));
+  const target=Number(S.cfg.target)||0,agg=dayAgg();
+  let okDays=0;agg.forEach(a=>{if(target&&a.eat>0&&(a.eat-a.mv)<=target)okDays++});
+  const bs=bestStreak(),I=progressInfo(),fp=fpRows(),photos=E.filter(e=>e.photo||e.photoData).length+fp.length;
+  const cek=S.data.filter(r=>r.jenis==='rutin-cek').length,wn=weights().length;
+  return [
+    {id:'cat1',ic:'🌱',t:'Langkah Pertama',d:'Catat makan atau olahraga pertamamu',v:Math.min(1,E.length),n:1},
+    {id:'cat7',ic:'📒',t:'Seminggu Mencatat',d:'Catat makan di 7 hari berbeda',v:eatDays.size,n:7},
+    {id:'cat30',ic:'📚',t:'Sebulan Mencatat',d:'Catat makan di 30 hari berbeda',v:eatDays.size,n:30},
+    {id:'str3',ic:'🔥',t:'Streak 3 Hari',d:'Rutinitas lengkap 3 hari beruntun',v:bs,n:3},
+    {id:'str7',ic:'⚡',t:'Streak 7 Hari',d:'Rutinitas lengkap 7 hari beruntun',v:bs,n:7},
+    {id:'str30',ic:'💎',t:'Streak 30 Hari',d:'Rutinitas lengkap 30 hari beruntun',v:bs,n:30},
+    {id:'rut50',ic:'✅',t:'50 Centang',d:'Centang rutinitas sebanyak 50 kali',v:cek,n:50},
+    {id:'tgt7',ic:'🎯',t:'Disiplin Kalori',d:'Capai target kalori di 7 hari',v:okDays,n:7},
+    {id:'mv10',ic:'🏃',t:'Rajin Gerak',d:'Olahraga di 10 hari berbeda',v:mvDays.size,n:10},
+    {id:'ft5',ic:'📸',t:'Kolektor Momen',d:'Unggah 5 foto',v:photos,n:5},
+    {id:'fp2',ic:'🖼️',t:'Jejak Perubahan',d:'Simpan 2 foto progres',v:fp.length,n:2},
+    {id:'bw3',ic:'⚖️',t:'Rutin Menimbang',d:'Catat berat badan 3 kali',v:wn,n:3},
+    {id:'bwm',ic:'📉',t:'Satu Kilo Pertama',d:'Capai milestone 1 kg menuju target',v:I.has?Math.min(1,I.best):0,n:1},
+    {id:'bwt',ic:'🏆',t:'Target Tercapai',d:'Capai target berat badanmu',v:I.has?I.best:0,n:I.has?I.total:1}
+  ].map(b=>({...b,on:b.v>=b.n-1e-9}));
+}
+function renderBadges(){
+  const L=badgeData(),box=$('bgGrid');box.textContent='';
+  L.forEach(b=>{
+    const el=document.createElement('div');el.className='bdg'+(b.on?' on':'');
+    const ic=document.createElement('div');ic.className='bi';ic.textContent=b.ic;
+    const t=document.createElement('b');t.textContent=b.t;
+    const d=document.createElement('span');d.textContent=b.d;
+    const p=document.createElement('div');p.className='bp';const i=document.createElement('i');i.style.width=Math.min(100,b.v/b.n*100)+'%';p.append(i);
+    const c=document.createElement('small');c.textContent=b.on?'Terbuka':`${fmtv(Math.min(b.v,b.n))}/${fmtv(b.n)}`;
+    el.append(ic,t,d,p,c);box.append(el);
+  });
+  $('bgCount').textContent=`${L.filter(b=>b.on).length} dari ${L.length} lencana terbuka`;
+  const ids=L.filter(b=>b.on).map(b=>b.id);
+  if(!S.badgeSeen){                       /* pertama kali: tandai yang sudah ada tanpa perayaan */
+    if(!S.cfg.url||S.srv2!==undefined){S.badgeSeen=ids;save()}
+    return;
+  }
+  const fresh=L.filter(b=>b.on&&!S.badgeSeen.includes(b.id));
+  if(fresh.length){
+    S.badgeSeen=S.badgeSeen.concat(fresh.map(b=>b.id));save();
+    const show=fresh.filter(b=>b.id!=='bwm'&&b.id!=='bwt');   /* berat sudah punya perayaan sendiri */
+    if(show.length)celebrate('Lencana baru!','',show.map(b=>b.ic+' '+b.t).join(' · '));
+  }
+}
+
+function renderExtra(){renderRutin();renderBerat();renderChips();renderKatChips();renderKatSum();renderReport();renderRemind();renderFoto();renderBadges()}
 const _render0=render;render=function(){_render0();renderExtra()};
 
 syncForm();render();updStatus();sync();
